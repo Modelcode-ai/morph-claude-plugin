@@ -1,6 +1,6 @@
 # Morph for Claude Code
 
-Run your [Morph](https://modelcode.ai) projects from Claude Code. Ask where your milestones stand, start and retry milestone runs, follow them, do a milestone's code review, and read and edit the project's wiki, rules and spec, without leaving your terminal. Everything you do also shows in the Morph UI, as if you had done it there.
+Run your [Morph](https://modelcode.ai) projects from Claude Code. Start a new project from the one you planned with Claude, ask where your milestones stand, start and retry milestone runs, follow them, do a milestone's code review, read and edit the project's wiki, rules and spec, and read and run Tech Debt Maps, without leaving your terminal. Everything you do also shows in the Morph UI, as if you had done it there.
 
 ## Install
 
@@ -46,6 +46,8 @@ Claude Code acts for you, in your Morph organization.
 
 Talk to Claude Code as you would to a teammate:
 
+- "Plan the billing project." or `/morph:plan-project billing`. Claude Code interviews you, reads the code and records each decision, open question and phase in a planning record that teammates can add to. When you're done, it uploads the plan to the project's wiki (`plan/` pages) and opens the project: the goals drawer is filled in from the plan, and you approve it there. Morph's spec keeps the plan's decisions, and its milestones follow the plan's phases. Planning in Claude Code is turned on per organization.
+- "Start this project in Morph." after you planned it with Claude Code. Claude Code picks the repos, the name, where it runs (Modelcode Hosted or your self-hosted daemon) and the modernization goal, or a template, checks them with Morph and shows you the proposal. Once you say yes, Morph creates the project and starts generating its spec.
 - "What are my Morph projects?"
 - "What's the status of the calculator project?"
 - "Start milestone 1." On a billed plan, Claude Code shows the price first and starts only after you say yes.
@@ -53,7 +55,10 @@ Talk to Claude Code as you would to a teammate:
 - "Milestone 2 failed. Why? Retry it."
 - "Clone the project's repos." then "Review milestone 1." Claude Code checks out its branch, summarizes the review issues and links to the review in Morph, where you can also fix them in its chat with Morph's agent.
 - "Fix issues 1 and 3.", "Commit and push.", "Ignore issue 2.", "Add an issue: Divide ignores a zero divisor.", "Re-run the review.", "Rebase it.", "Merge all PRs."
+- "Set up CodeRabbit and our review skill on this project.", "Why did the CodeRabbit check fail?" Claude Code asks which bots or skills you want, shows you each reviewer before saving it, and checks it with your own access to the git host. A bot that hasn't reviewed anything yet is checked on a test pull request Morph opens and then closes. Morph then waits for each reviewer's review of every milestone pull request and, when Fix review issues automatically is on, fixes the findings within each reviewer's fix scope. Before milestone 1, Claude Code asks whether you want any, as the Morph UI does.
+- "Can we deliver what's merged so far to main?" Claude Code shows what the delivery includes and what it leaves out, and opens the delivery pull requests only after you say yes.
 - "What does the wiki say about authentication?", "Add a rule: log every new function's arguments.", "Add a bullet to the spec's scope."
+- If your organization has Tech Debt Map: "How much tech debt does billing have? Map it.", "Explain the billing map's security findings.", "How did the score change since the last map?", "Run the map again.", "Start a project from the Django upgrade card." Claude Code says how many map runs are left this month before it uses one.
 
 Claude Code asks before each call to Morph. You can allow the read-only ones for good: ask it to "allow Morph's read tools".
 

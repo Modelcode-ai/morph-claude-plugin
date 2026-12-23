@@ -1,7 +1,7 @@
 {
   "name": "morph",
-  "version": "0.6.0",
-  "description": "Run your Morph projects from Claude Code: see where every milestone stands, start and retry milestone runs, follow them, review them, and read and edit the project's wiki, rules and spec.",
+  "version": "0.13.0",
+  "description": "Run your Morph projects from Claude Code: plan a project's goal and start new projects, see where every milestone stands, start and retry milestone runs, follow them, review them, deliver merged work early, set up review bots and review skills for milestone pull requests, read and edit the project's wiki, rules and spec, and read and run Tech Debt Maps.",
   "author": {
     "name": "Modelcode"
   },

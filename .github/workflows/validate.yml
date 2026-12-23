@@ -19,3 +19,13 @@ jobs:
         run: claude plugin validate .
       - name: Validate the plugin
         run: claude plugin validate plugins/morph
+      # The release Jenkinsfile is linted here, not in the release job, so the job runs no
+      # downloaded tools on the shared Jenkins agent. The public repo has no .jenkins, so it skips this.
+      - uses: actions/setup-java@v4
+        if: hashFiles('.jenkins/release.jenkinsfile') != ''
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Lint the release Jenkinsfile
+        if: hashFiles('.jenkins/release.jenkinsfile') != ''
+        run: npx --yes npm-groovy-lint@16.2.0 .jenkins/release.jenkinsfile --no-insight --failon error
